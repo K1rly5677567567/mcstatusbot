@@ -1,0 +1,15 @@
+[Unit]
+Description=MC status bot — Minecraft server monitoring for Telegram
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/mcstatusbot/env
+ExecStart=%h/.local/bin/mcstatusbot
+WorkingDirectory=%h/.local/share/mcstatusbot
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

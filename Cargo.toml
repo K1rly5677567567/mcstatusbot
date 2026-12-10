@@ -1,0 +1,33 @@
+[package]
+name = "mcstatusbot"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Telegram bot that monitors a Minecraft server and keeps an Excel history of online players"
+repository = "https://github.com/K1rly5677567567/mcstatusbot"
+readme = "README.md"
+license = "MIT"
+keywords = ["telegram-bot", "minecraft", "status", "excel", "monitoring"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+anyhow = "1.0.105"
+calamine = "0.40.0"
+chrono = "0.4.45"
+dotenvy = "0.15.7"
+hickory-resolver = "0.26.4"
+rust_xlsxwriter = "0.105.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+teloxide = { version = "0.17", default-features = false, features = ["rustls", "macros"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
